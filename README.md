@@ -3,8 +3,8 @@
 Find a place to stay (hotel, villa, cabana, guest house) and see how it scores
 on location, rooms and facilities.
 
-**Status:** step 1 of 3. The app runs on invented sample places and reviews.
-No Google data, accounts or AI yet; "Ask AI" matches keywords for now.
+**Status:** step 2 of 3 is built but not yet connected. Without settings the app runs
+on invented sample places. No AI yet; "Ask AI" matches keywords.
 
 ## Run it
 
@@ -27,7 +27,16 @@ npm test
 - `docs/superpowers/specs/` - the design
 - `docs/google-constraints.md` - why AI scores use only StayLens reviews
 
+## Connect live Google places
+
+1. In Google Cloud, turn on billing, enable **Places API (New)**, create a key
+   restricted to it, and set daily quota limits.
+2. Create a Supabase project, apply `supabase/migrations/`, deploy the `places` function.
+3. Add the Google key as the function secret `GOOGLE_PLACES_API_KEY`. Never commit it.
+4. Copy `mobile/.env.example` to `mobile/.env` and fill in the project URL and publishable key.
+
+The function tests run with `npx deno test supabase/functions`.
+
 ## Next
 
-2. Live Google places (needs a Google Cloud key and a Supabase project).
-3. Sign-in, reviews and AI scoring (needs a Claude API key).
+3. Sign-in, shared reviews and AI scoring (needs a Claude API key).

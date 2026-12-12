@@ -2,8 +2,8 @@ import { applyFilters, askPlaces, featureOf, validateReview, verdictFor, visible
 import { defaultFilters, Place, Review } from '../src/domain/types';
 
 const place = (id: string, over: Partial<Place> = {}): Place => ({
-  id, name: `Place ${id}`, type: 'Villa', area: 'Ella', googleRating: 4.5, googleRatingCount: 10,
-  distanceKm: 1, tint: '#000000', pin: { x: 0, y: 0 }, ...over,
+  id, name: `Place ${id}`, typeLabel: 'Villa', googleTypes: [], area: 'Ella', googleRating: 4.5, googleRatingCount: 10,
+  distanceKm: 1, tint: '#000000', location: { lat: 0, lng: 0 }, ...over,
 });
 const review = (id: string, placeId: string, over: Partial<Review> = {}): Review => ({
   id, placeId, userId: id, author: id, stars: 5, text: 'A long enough review text here.', answers: {}, ...over,
@@ -42,19 +42,22 @@ describe('filtering', () => {
     review('2', 'no', { answers: { pool: 'no' } }),
   ];
   it('drops "no", keeps unknown last and names what is unknown', () => {
-    const out = applyFilters(places, reviews, [], { ...defaultFilters, musts: ['pool'] }, '');
+    const out = applyFilters(places, reviews, [], { ...defaultFilters, musts: ['pool'] });
     expect(out.map((r) => [r.place.id, r.unknown])).toEqual([['yes', []], ['unknown', ['pool']]]);
   });
-  it('matches the query on name or area, ignoring case', () => {
-    expect(applyFilters(places, [], [], defaultFilters, ' ELLA ')).toHaveLength(3);
-    expect(applyFilters(places, [], [], defaultFilters, 'nowhere')).toEqual([]);
-  });
-  it('applies type, rating, distance and sort', () => {
+  it('applies rating, distance and sort', () => {
     const list = [place('far', { distanceKm: 9 }), place('near', { distanceKm: 1, googleRating: 4 })];
-    expect(applyFilters(list, [], [], { ...defaultFilters, maxKm: 5 }, '').map((r) => r.place.id)).toEqual(['near']);
-    expect(applyFilters(list, [], [], { ...defaultFilters, minRating: 4.5 }, '').map((r) => r.place.id)).toEqual(['far']);
-    expect(applyFilters(list, [], [], { ...defaultFilters, sort: 'distance' }, '')[0].place.id).toBe('near');
-    expect(applyFilters(list, [], [], { ...defaultFilters, types: ['Hotel'] }, '')).toEqual([]);
+    const ids = (f: Partial<typeof defaultFilters>) => applyFilters(list, [], [], { ...defaultFilters, ...f }).map((r) => r.place.id);
+    expect(ids({ maxKm: 5 })).toEqual(['near']);
+    expect(ids({ minRating: 4.5 })).toEqual(['far']);
+    expect(ids({ sort: 'distance' })).toEqual(['near', 'far']);
+  });
+  it('keeps unknown distance, drops unknown rating above "Any", and sorts both last', () => {
+    const list = [place('blank', { distanceKm: null, googleRating: null }), place('known')];
+    const ids = (f: Partial<typeof defaultFilters>) => applyFilters(list, [], [], { ...defaultFilters, ...f }).map((r) => r.place.id);
+    expect(ids({ maxKm: 2 })).toEqual(['known', 'blank']);
+    expect(ids({ sort: 'distance' })).toEqual(['known', 'blank']);
+    expect(ids({ minRating: 4 })).toEqual(['known']);
   });
 });
 

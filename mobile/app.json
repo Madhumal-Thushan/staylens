@@ -23,7 +23,11 @@
     },
     "plugins": [
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-location",
+        { "locationWhenInUsePermission": "StayLens uses your location to find stays near you." }
+      ]
     ]
   }
 }

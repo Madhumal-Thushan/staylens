@@ -3,17 +3,23 @@ export type FeatureKey = 'pool' | 'breakfast' | 'parking' | 'wifi' | 'entirePlac
 export type Answer = 'yes' | 'no';
 export type AskKey = 'pool' | 'seaView' | 'quiet' | 'beach' | 'breakfast' | 'clean' | 'wifi' | 'parking';
 
-/** What Google supplies about a place. None of it may reach a model. */
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
+/** What Google supplies about a place. None of it may reach a model or be stored. */
 export interface Place {
   id: string;
   name: string;
-  type: StayType;
+  typeLabel: string;
+  googleTypes: string[];
   area: string;
-  googleRating: number;
+  googleRating: number | null;
   googleRatingCount: number;
-  distanceKm: number;
+  location: LatLng;
+  distanceKm: number | null;
   tint: string;
-  pin: { x: number; y: number };
 }
 
 /** A review written in StayLens. */
@@ -31,8 +37,26 @@ export interface Review {
 
 export interface GoogleReview {
   author: string;
+  authorUri: string | null;
+  avatarUri: string | null;
   stars: number;
   text: string;
+  when: string;
+  uri: string | null;
+}
+
+export interface PlaceDetails {
+  place: Place;
+  googleReviews: GoogleReview[];
+  photo: { uri: string; author: string; authorUri: string | null } | null;
+  mapsUri: string;
+}
+
+export interface SearchParams {
+  query: string;
+  types: StayType[];
+  near: LatLng | null;
+  radiusKm: number;
 }
 
 export interface Verdict {

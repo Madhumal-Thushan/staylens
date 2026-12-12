@@ -65,6 +65,8 @@ The mockups in `design/` are the visual reference, renamed to StayLens.
 
 ## Rules
 
+- Google has no villa or cabana place type: choosing one adds the word to the
+  Google search.
 - A verdict needs at least **3 reviews**. Below that: "Not enough reviews yet",
   with the reviews themselves still listed. Ask AI uses the same threshold.
 - Each area score is 1 to 5, or "Not enough info" if no review speaks about it.

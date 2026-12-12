@@ -3,12 +3,12 @@ import { Answer, AskKey, FeatureKey, Place, Review, Verdict } from '../domain/ty
 import { StayData } from './source';
 
 const places: Place[] = [
-  { id: 'misty', name: 'Misty Ridge Villa', type: 'Villa', area: 'Ella', googleRating: 4.8, googleRatingCount: 1240, distanceKm: 1.2, tint: '#7FA593', pin: { x: 0.42, y: 0.3 } },
-  { id: 'tea', name: 'Tea Garden Cabanas', type: 'Cabana', area: 'Ella', googleRating: 4.5, googleRatingCount: 386, distanceKm: 2.8, tint: '#9C8B6E', pin: { x: 0.18, y: 0.55 } },
-  { id: 'little', name: 'Little Rock Guest House', type: 'Guest house', area: 'Ella', googleRating: 4.2, googleRatingCount: 97, distanceKm: 3.4, tint: '#6F8AA0', pin: { x: 0.7, y: 0.64 } },
-  { id: 'palm', name: 'Palm Cove Cabanas', type: 'Cabana', area: 'Mirissa', googleRating: 4.7, googleRatingCount: 512, distanceKm: 0.6, tint: '#6F8AA0', pin: { x: 0.3, y: 0.72 } },
-  { id: 'blue', name: 'Blue Horizon Villa', type: 'Villa', area: 'Mirissa', googleRating: 4.6, googleRatingCount: 208, distanceKm: 1.1, tint: '#7FA593', pin: { x: 0.62, y: 0.4 } },
-  { id: 'harbour', name: 'Harbour Lantern Hotel', type: 'Hotel', area: 'Galle', googleRating: 4.3, googleRatingCount: 874, distanceKm: 6.5, tint: '#8C7F99', pin: { x: 0.8, y: 0.2 } },
+  { id: 'misty', name: 'Misty Ridge Villa', typeLabel: 'Villa', googleTypes: ['villa'], area: 'Ella', googleRating: 4.8, googleRatingCount: 1240, distanceKm: 1.2, tint: '#7FA593', location: { lat: 6.875, lng: 81.047 } },
+  { id: 'tea', name: 'Tea Garden Cabanas', typeLabel: 'Cabana', googleTypes: ['cabana'], area: 'Ella', googleRating: 4.5, googleRatingCount: 386, distanceKm: 2.8, tint: '#9C8B6E', location: { lat: 6.862, lng: 81.03 } },
+  { id: 'little', name: 'Little Rock Guest House', typeLabel: 'Guest house', googleTypes: ['guest_house'], area: 'Ella', googleRating: 4.2, googleRatingCount: 97, distanceKm: 3.4, tint: '#6F8AA0', location: { lat: 6.855, lng: 81.062 } },
+  { id: 'palm', name: 'Palm Cove Cabanas', typeLabel: 'Cabana', googleTypes: ['cabana'], area: 'Mirissa', googleRating: 4.7, googleRatingCount: 512, distanceKm: 0.6, tint: '#6F8AA0', location: { lat: 5.946, lng: 80.458 } },
+  { id: 'blue', name: 'Blue Horizon Villa', typeLabel: 'Villa', googleTypes: ['villa'], area: 'Mirissa', googleRating: 4.6, googleRatingCount: 208, distanceKm: 1.1, tint: '#7FA593', location: { lat: 5.95, lng: 80.47 } },
+  { id: 'harbour', name: 'Harbour Lantern Hotel', typeLabel: 'Hotel', googleTypes: ['hotel'], area: 'Galle', googleRating: 4.3, googleRatingCount: 874, distanceKm: 6.5, tint: '#8C7F99', location: { lat: 6.031, lng: 80.217 } },
 ];
 
 type Answers = Partial<Record<FeatureKey, Answer>>;
@@ -41,11 +41,30 @@ const verdicts: Record<string, Verdict> = {
   blue: { location: 3.8, room: 4.5, facilities: 4.4, summary: 'Sea-view villa with a private pool. Road noise is the main complaint.', pros: ['Sea view', 'Private pool'], cons: ['Road noise'] },
 };
 
+const find = (id: string) => places.find((p) => p.id === id) ?? null;
+
 export const sampleData: StayData = {
-  places: () => places,
+  kind: 'sample',
+  search: async ({ query, types }) => {
+    const q = query.trim().toLowerCase();
+    return places.filter(
+      (p) =>
+        (!q || `${p.name} ${p.area} ${p.typeLabel}`.toLowerCase().includes(q)) &&
+        (!types.length || types.some((t) => t === p.typeLabel)),
+    );
+  },
+  summary: async (id) => find(id),
+  details: async (id) => {
+    const place = find(id);
+    return place && {
+      place,
+      photo: null,
+      mapsUri: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.area}`)}`,
+      googleReviews: [
+        { author: 'Sample Google reviewer', authorUri: null, avatarUri: null, stars: 5, text: 'Placeholder for a review shown from Google in the live app.', when: '', uri: null },
+      ],
+    };
+  },
   reviews: () => reviews,
-  googleReviews: () => [
-    { author: 'Sample Google reviewer', stars: 5, text: 'Placeholder for a review shown from Google in the live app.' },
-  ],
   verdict: (placeId) => verdicts[placeId],
 };

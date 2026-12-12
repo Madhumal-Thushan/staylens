@@ -75,7 +75,7 @@ filter on Google's types.
 - `DataError { kind: 'offline'|'limit'|'failed' }`
 - Rules: a `null` distance passes the distance filter and sorts last; a `null` rating passes only "Any" and sorts last.
 
-- [ ] Tests: `useLoad` ignores a stale result and recovers on retry; filter rules for `null` distance and rating; a missing saved place shows "Remove". Fail, implement, pass, commit.
+- [x] Tests: `useLoad` ignores a stale result and recovers on retry; filter rules for `null` distance and rating; a missing saved place shows "Remove". Fail, implement, pass, commit.
 
 ### Task 2: Edge Function `places`
 
@@ -88,8 +88,8 @@ filter on Google's types.
 - Photo: fetched inside `details` with `skipHttpRedirect=true`, `maxWidthPx=800`, returning `photoUri`.
 - SQL: table `api_usage(day date, caller text, action text, count int)` with row-level security and no policies; function `take_quota(caller, action, per_caller, total) returns boolean`. `caller` is a salted hash of the IP, kept 2 days.
 
-- [ ] Tests: bad bodies rejected (unknown action, query over 100 characters, radius out of range, id with `/`); nearby vs text choice; field masks exactly as tiers above; place with no rating or photo maps to `null`; results outside lodging types dropped.
-- [ ] Run `npx deno test supabase/functions`: fail, implement, pass, commit.
+- [x] Tests: bad bodies rejected (unknown action, query over 100 characters, radius out of range, id with `/`); nearby vs text choice; field masks exactly as tiers above; place with no rating or photo maps to `null`; results outside lodging types dropped.
+- [x] Run `npx deno test supabase/functions`: fail, implement, pass, commit.
 
 ### Task 3: Live source and Google display rules
 
@@ -102,7 +102,7 @@ filter on Google's types.
 - Ask AI in live mode searches the typed area and ranks only places with 3 StayLens reviews.
 - Search screen links Google's Terms and Privacy Policy, which Google requires.
 
-- [ ] Tests: status codes and network failure map to `DataError` kinds; place page shows author credits, "Sorted by relevance" and "Google Maps". Fail, implement, pass, commit.
+- [x] Tests: status codes and network failure map to `DataError` kinds; place page shows author credits, "Sorted by relevance" and "Google Maps". Fail, implement, pass, commit.
 
 ### Task 4: Location and map
 
@@ -110,7 +110,7 @@ filter on Google's types.
 
 **Produces:** `currentLocation(): Promise<{lat,lng}|null>` (null when refused or unavailable); `PlacesMap({ places, onOpen })`, and `mapAvailable: boolean` (Android, or sample mode).
 
-- [ ] Tests: refused permission leads to results by text with no distances; the Map chip is hidden when `mapAvailable` is false. Fail, implement, pass, commit.
+- [x] Tests: refused permission leads to results by text with no distances; the Map chip is hidden when `mapAvailable` is false. Fail, implement, pass, commit.
 
 ### Task 5: Deploy and verify (needs the owner steps)
 

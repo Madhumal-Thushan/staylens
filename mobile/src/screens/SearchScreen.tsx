@@ -1,5 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
-import { Text } from 'react-native';
+import { useState } from 'react';
+import { Linking, Pressable, Text } from 'react-native';
+import { currentLocation } from '../data/location';
 import { StayType } from '../domain/types';
 import { useApp } from '../state/AppState';
 import { Button, Chip, Field, Row, Screen, s } from '../ui/components';
@@ -9,9 +11,24 @@ const types: StayType[] = ['Hotel', 'Villa', 'Cabana', 'Guest house'];
 
 export default function SearchScreen() {
   const nav = useNavigation<any>();
-  const { query, setQuery, filters, setFilters, recent, remember } = useApp();
+  const { data, query, setQuery, filters, setFilters, recent, remember, setNear } = useApp();
+  const [notice, setNotice] = useState('');
+  const live = data.kind === 'live';
+
+  const nearMe = async () => {
+    const here = live ? await currentLocation() : null;
+    if (live && !here) return setNotice('Location is off. Type a town or hotel name instead.');
+    setNotice('');
+    setNear(here);
+    setFilters({ ...filters, sort: 'distance' });
+    setQuery('');
+    nav.navigate('Results');
+  };
 
   const search = (value: string) => {
+    if (live && !value.trim()) return setNotice('Type a town or hotel name, or use your location.');
+    setNotice('');
+    setNear(null);
     setQuery(value);
     remember(value);
     nav.navigate('Results');
@@ -21,14 +38,11 @@ export default function SearchScreen() {
     <Screen top>
       <Text style={[s.label, { color: colors.accent, letterSpacing: 1 }]}>STAYLENS</Text>
       <Text style={s.h1}>Find a stay people actually loved</Text>
-      <Text style={s.muted}>StayLens reviews, scored for location, rooms and facilities. You are seeing sample places.</Text>
+      <Text style={s.muted}>StayLens reviews, scored for location, rooms and facilities.{live ? '' : ' You are seeing sample places.'}</Text>
 
       <Field label="Where or what?" value={query} onChangeText={setQuery} placeholder="e.g. Ella or Harbour Lantern" returnKeyType="search" onSubmitEditing={() => search(query)} />
-      <Button outline label="Use my location" onPress={() => {
-        setFilters({ ...filters, sort: 'distance' });
-        setQuery('');
-        nav.navigate('Results');
-      }} />
+      <Button outline label="Use my location" onPress={nearMe} />
+      {notice !== '' && <Text accessibilityRole="alert" style={s.body}>{notice}</Text>}
 
       <Text style={s.label}>Type of stay</Text>
       <Row>
@@ -44,6 +58,11 @@ export default function SearchScreen() {
       ))}
 
       <Button label="Search stays" onPress={() => search(query)} />
+      {live && [['Google Maps terms', 'https://maps.google.com/help/terms_maps/'], ['Google privacy policy', 'https://policies.google.com/privacy']].map(([label, url]) => (
+        <Pressable key={url} accessibilityRole="link" onPress={() => Linking.openURL(url)} style={{ minHeight: 32, justifyContent: 'center' }}>
+          <Text style={s.muted}>{label}</Text>
+        </Pressable>
+      ))}
     </Screen>
   );
 }

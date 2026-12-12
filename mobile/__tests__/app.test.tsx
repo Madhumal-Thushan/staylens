@@ -51,7 +51,7 @@ it('ranks places for an Ask AI sentence and says when it recognises nothing', as
   const input = await screen.findByLabelText('What are you looking for?');
   await user.type(input, 'private pool with sea view');
   await user.press(button('Find my stay'));
-  expect(screen.getByText('Checked 4 places with 3 or more reviews')).toBeOnTheScreen();
+  expect(await screen.findByText('Checked 4 places with 3 or more reviews')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: /Palm Cove Cabanas/ })).toBeOnTheScreen();
 
   await user.clear(input);

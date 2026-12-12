@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
-import { sampleData } from '../data/sample';
-import { defaultFilters, Filters, Review } from '../domain/types';
+import { defaultData } from '../data';
+import { StayData } from '../data/source';
+import { defaultFilters, Filters, LatLng, Review } from '../domain/types';
 
 const KEY = 'staylens.v1';
 
@@ -42,11 +43,12 @@ export const upsertReview = (list: Review[], review: Review): Review[] => [
 
 export const ME = 'me';
 
-function useStore() {
+function useStore(data: StayData) {
   const [stored, setStored] = useState<Persisted>(emptyPersisted);
   const [ready, setReady] = useState(false);
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [query, setQuery] = useState('');
+  const [near, setNear] = useState<LatLng | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
@@ -60,15 +62,17 @@ function useStore() {
     if (ready) AsyncStorage.setItem(KEY, JSON.stringify(stored)).catch(() => {});
   }, [ready, stored]);
 
-  const reviews = useMemo(() => [...sampleData.reviews(), ...stored.reviews], [stored.reviews]);
+  const reviews = useMemo(() => [...data.reviews(), ...stored.reviews], [data, stored.reviews]);
 
   return {
     ready,
-    data: sampleData,
+    data,
     filters,
     setFilters,
     query,
     setQuery,
+    near,
+    setNear,
     reviews,
     saved: stored.saved,
     reported: stored.reported,
@@ -91,8 +95,8 @@ function useStore() {
 
 const Context = createContext<ReturnType<typeof useStore> | null>(null);
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  const store = useStore();
+export function AppProvider({ children, data = defaultData }: { children: ReactNode; data?: StayData }) {
+  const store = useStore(data);
   return <Context.Provider value={store}>{store.ready ? children : null}</Context.Provider>;
 }
 

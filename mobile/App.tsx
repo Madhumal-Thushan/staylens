@@ -11,6 +11,7 @@ import ResultsScreen from './src/screens/ResultsScreen';
 import SavedScreen from './src/screens/SavedScreen';
 import SearchScreen from './src/screens/SearchScreen';
 import WriteReviewScreen from './src/screens/WriteReviewScreen';
+import { StayData } from './src/data/source';
 import { AppProvider } from './src/state/AppState';
 import { colors } from './src/ui/theme';
 
@@ -28,10 +29,10 @@ const Tabs = () => (
   </Tab.Navigator>
 );
 
-export default function App() {
+export default function App({ data }: { data?: StayData }) {
   return (
     <SafeAreaProvider>
-      <AppProvider>
+      <AppProvider data={data}>
         <NavigationContainer documentTitle={{ formatter: () => 'StayLens' }}>
           <Stack.Navigator screenOptions={{ headerTintColor: colors.accent }}>
             <Stack.Screen name="Home" component={Tabs} options={{ headerShown: false }} />

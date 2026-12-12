@@ -1,6 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
 import { Text } from 'react-native';
-import { applyFilters } from '../domain/rules';
 import { defaultFilters, Filters, MustHave, StayAs, StayType } from '../domain/types';
 import { useApp } from '../state/AppState';
 import { Button, Chip, Row, Screen, s } from '../ui/components';
@@ -16,9 +15,8 @@ const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x
 
 export default function FiltersScreen() {
   const nav = useNavigation<any>();
-  const { data, reviews, reported, filters, setFilters, query } = useApp();
+  const { filters, setFilters } = useApp();
   const set = (patch: Partial<Filters>) => setFilters({ ...filters, ...patch });
-  const count = applyFilters(data.places(), reviews, reported, filters, query).length;
 
   return (
     <Screen>
@@ -34,7 +32,7 @@ export default function FiltersScreen() {
       <Text style={s.label}>Distance</Text>
       <Row>{distances.map((d) => <Chip key={d} label={`${d} km`} on={filters.maxKm === d} onPress={() => set({ maxKm: d })} />)}</Row>
 
-      <Button label={`Show ${count} stays`} onPress={() => nav.goBack()} />
+      <Button label="Show stays" onPress={() => nav.goBack()} />
       <Button outline label="Reset" onPress={() => setFilters(defaultFilters)} />
     </Screen>
   );

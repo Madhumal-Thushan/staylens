@@ -1,0 +1,3 @@
+# The app sends a publishable key, which is not a JWT. Daily caps protect the function.
+[functions.places]
+verify_jwt = false

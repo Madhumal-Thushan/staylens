@@ -31,14 +31,11 @@ export function applyFilters(
   reviews: Review[],
   reported: string[],
   filters: Filters,
-  query: string,
 ): Result[] {
-  const q = query.trim().toLowerCase();
   const results: Result[] = [];
   for (const place of places) {
-    if (q && !`${place.name} ${place.area} ${place.type}`.toLowerCase().includes(q)) continue;
-    if (filters.types.length && !filters.types.includes(place.type)) continue;
-    if (place.googleRating < filters.minRating || place.distanceKm > filters.maxKm) continue;
+    if ((place.googleRating ?? 0) < filters.minRating) continue;
+    if (place.distanceKm != null && place.distanceKm > filters.maxKm) continue;
 
     const visible = visibleReviews(reviews, place.id, reported);
     const unknown: FeatureKey[] = [];
@@ -54,8 +51,8 @@ export function applyFilters(
   }
   const bySort = (a: Result, b: Result) =>
     filters.sort === 'distance'
-      ? a.place.distanceKm - b.place.distanceKm
-      : b.place.googleRating - a.place.googleRating;
+      ? (a.place.distanceKm ?? Infinity) - (b.place.distanceKm ?? Infinity) || 0
+      : (b.place.googleRating ?? 0) - (a.place.googleRating ?? 0);
   return results.sort((a, b) => Number(a.unknown.length > 0) - Number(b.unknown.length > 0) || bySort(a, b));
 }
 
