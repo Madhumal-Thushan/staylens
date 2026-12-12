@@ -44,8 +44,8 @@ const verdicts: Record<string, Verdict> = {
 export const sampleData: StayData = {
   places: () => places,
   reviews: () => reviews,
-  googleReviews: (placeId) => [
-    { author: 'Sample Google reviewer', stars: places.find((p) => p.id === placeId) ? 5 : 0, text: 'Placeholder for a review shown from Google in the live app.' },
+  googleReviews: () => [
+    { author: 'Sample Google reviewer', stars: 5, text: 'Placeholder for a review shown from Google in the live app.' },
   ],
   verdict: (placeId) => verdicts[placeId],
 };
