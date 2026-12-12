@@ -3,7 +3,7 @@
 Find a place to stay (hotel, villa, cabana, guest house) and see how it scores
 on location, rooms and facilities.
 
-**Status:** step 2 of 3 is built but not yet connected. Without settings the app runs
+**Status:** step 2 of 3 is deployed but waiting for a Google key. Without settings the app runs
 on invented sample places. No AI yet; "Ask AI" matches keywords.
 
 ## Run it
@@ -33,7 +33,7 @@ npm test
    restricted to it, and set daily quota limits.
 2. Create a Supabase project, apply `supabase/migrations/`, deploy the `places` function.
 3. Add the Google key as the function secret `GOOGLE_PLACES_API_KEY`. Never commit it.
-4. Copy `mobile/.env.example` to `mobile/.env` and fill in the project URL and publishable key.
+4. Copy `mobile/.env.example` to `mobile/.env` and fill in the project URL and anon key.
 
 The function tests run with `npx deno test supabase/functions`.
 
