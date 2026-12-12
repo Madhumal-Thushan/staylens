@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StayScout saved places</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#17201C;text-decoration:none}a:hover{color:#0F6E5A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, sans-serif; color: #17201C; display: flex; flex-direction: column">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Saved</h1>
+      <div style="font-size: 13px; color: #4B5852">2 places · details refresh when you open them</div>
+    </div>
+    <sc-for list="{{saved}}" as="p" hint-placeholder-count="2">
+      <a href="Place.dc.html" style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border: 1px solid #E3E7E4; border-radius: 16px; padding: 10px; color: #17201C">
+        <div style="width: 76px; height: 76px; border-radius: 12px; background: {{p.tint}}; flex-shrink: 0"></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0">
+          <span style="font-weight: 600; font-size: 15px">{{p.name}}</span>
+          <span style="font-size: 12px; color: #5A6660">{{p.meta}}</span>
+          <span style="font-size: 13px; font-weight: 600; color: #8A4B07">★ {{p.rating}}</span>
+        </div>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+    <div style="border: 1px dashed #C4CCC7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-weight: 600; font-size: 14px">Compare side by side</span>
+      <span style="font-size: 13px; line-height: 1.45; color: #4B5852">Pick two saved places to see their location, room and facility scores next to each other.</span>
+      <button style="margin-top: 6px; height: 44px; border-radius: 12px; border: 1px solid #0F6E5A; background: #FFFFFF; color: #0F6E5A; font: inherit; font-size: 14px; font-weight: 600">Compare places</button>
+    </div>
+  </div>
+  <nav style="display: flex; justify-content: space-around; border-top: 1px solid #E3E7E4; background: #FFFFFF; height: 64px; align-items: center">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #5A6660; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search</a>
+    <a href="Ask.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #5A6660; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Ask AI</a>
+    <a href="Saved.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: #0F6E5A; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg>Saved</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      saved: [
+        { name: 'Misty Ridge Villa', meta: 'Villa · Ella', rating: '4.8', tint: '#7FA593' },
+        { name: 'Tea Garden Cabanas', meta: 'Cabana · Ella', rating: '4.5', tint: '#9C8B6E' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

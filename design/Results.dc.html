@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StayScout results</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#17201C;text-decoration:none}a:hover{color:#0F6E5A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, sans-serif; color: #17201C; display: flex; flex-direction: column">
+  <div style="padding: 52px 20px 12px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-bottom: 1px solid #E3E7E4">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Main.dc.html" aria-label="Back to search" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #E3E7E4">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17201C" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Villas in Ella</div>
+        <div style="font-size: 12px; color: #5A6660">24 places · within 5 km</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <div style="display: flex; background: #EEF1EF; border-radius: 12px; padding: 3px">
+        <sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+          <button onClick="{{v.pick}}" style="{{v.style}}">{{v.label}}</button>
+        </sc-for>
+      </div>
+      <a href="Filters.dc.html" style="height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBD7; background: #FFFFFF; color: #17201C; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17201C" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters · 3</a>
+      <button style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBD7; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500">Top rated</button>
+    </div>
+  </div>
+
+  <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; position: relative; background: #DDE7E0; overflow: hidden">
+      <svg aria-hidden="true" width="390" height="560" viewBox="0 0 390 560" style="position: absolute; inset: 0"><path d="M-10 120 C 120 80, 220 200, 400 150" stroke="#FFFFFF" stroke-width="10" fill="none"></path><path d="M60 -10 C 90 200, 40 380, 140 600" stroke="#FFFFFF" stroke-width="8" fill="none"></path><path d="M240 600 C 260 420, 330 330, 400 300" stroke="#C9D8CE" stroke-width="30" fill="none"></path></svg>
+      <a href="Place.dc.html" style="position: absolute; left: 150px; top: 180px; background: #0F6E5A; color: #FFFFFF; font-weight: 600; font-size: 13px; padding: 6px 10px; border-radius: 16px">4.8 ★</a>
+      <a href="Place.dc.html" style="position: absolute; left: 60px; top: 300px; background: #FFFFFF; color: #17201C; font-weight: 600; font-size: 13px; padding: 6px 10px; border-radius: 16px; border: 1px solid #D5DBD7">4.5 ★</a>
+      <a href="Place.dc.html" style="position: absolute; left: 250px; top: 360px; background: #FFFFFF; color: #17201C; font-weight: 600; font-size: 13px; padding: 6px 10px; border-radius: 16px; border: 1px solid #D5DBD7">4.2 ★</a>
+      <div style="position: absolute; right: 10px; bottom: 10px; font-size: 11px; color: #34403A; background: rgba(255,255,255,0.85); padding: 2px 6px; border-radius: 4px">Google map</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; overflow: auto; padding: 14px 20px; display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{places}}" as="p" hint-placeholder-count="3">
+        <a href="Place.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E3E7E4; border-radius: 16px; overflow: hidden; color: #17201C">
+          <div style="height: 120px; background: {{p.tint}}; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px; box-sizing: border-box">
+            <span style="font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 10px">{{p.type}}</span>
+            <span style="font-size: 11px; color: #FFFFFF">1 / 10 photos</span>
+          </div>
+          <div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span style="font-weight: 600; font-size: 15px">{{p.name}}</span>
+              <span style="font-weight: 600; font-size: 14px; color: #8A4B07">★ {{p.rating}}</span>
+            </div>
+            <div style="font-size: 12px; color: #5A6660">{{p.meta}}</div>
+            <div style="font-size: 12px; font-weight: 500; color: #24302A">{{p.tags}}</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <span style="font-size: 12px; background: #E6F2EE; color: #0B5444; padding: 3px 8px; border-radius: 8px">Location {{p.loc}}</span>
+              <span style="font-size: 12px; background: #E6F2EE; color: #0B5444; padding: 3px 8px; border-radius: 8px">Room {{p.room}}</span>
+              <span style="font-size: 12px; background: #E6F2EE; color: #0B5444; padding: 3px 8px; border-radius: 8px">Facilities {{p.fac}}</span>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 'List' }; }
+  renderVals() {
+    const views = ['List', 'Map'].map((label) => {
+      const on = this.state.view === label;
+      return {
+        label,
+        pick: () => this.setState({ view: label }),
+        style: 'height: 38px; padding: 0 16px; border: 0; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; ' +
+          (on ? 'background: #FFFFFF; color: #17201C; box-shadow: 0 1px 2px rgba(0,0,0,0.12)' : 'background: transparent; color: #4B5852')
+      };
+    });
+    const places = [
+      { name: 'Misty Ridge Villa', type: 'Villa', rating: '4.8', meta: '1,240 reviews · 1.2 km', tags: 'Entire villa · Pool', loc: '4.9', room: '4.6', fac: '4.3', tint: '#7FA593' },
+      { name: 'Tea Garden Cabanas', type: 'Cabana', rating: '4.5', meta: '386 reviews · 2.8 km', tags: 'Entire cabana · Pool likely', loc: '4.7', room: '4.1', fac: '—', tint: '#9C8B6E' },
+      { name: 'Little Rock Guest House', type: 'Guest house', rating: '4.2', meta: '97 reviews · 3.4 km', tags: 'Private rooms · Breakfast', loc: '4.0', room: '4.4', fac: '3.6', tint: '#6F8AA0' }
+    ];
+    return { views, places, isMap: this.state.view === 'Map', isList: this.state.view === 'List' };
+  }
+}
+</script>
+</body>
+</html>

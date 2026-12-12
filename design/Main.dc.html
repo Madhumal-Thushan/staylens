@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StayScout search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F6E5A;text-decoration:none}a:hover{color:#0A5545}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F5; font-family: Inter, sans-serif; color: #17201C; display: flex; flex-direction: column; position: relative">
+  <div style="padding: 56px 20px 0; display: flex; flex-direction: column; gap: 20px; flex-grow: 1">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.04em; color: #0F6E5A">STAYSCOUT</div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15">Find a stay people actually loved</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4B5852">We read the latest Google reviews and score location, rooms and facilities for you.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="q" style="font-size: 13px; font-weight: 600; color: #34403A">Where or what?</label>
+      <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D5DBD7; border-radius: 14px; padding: 0 14px; height: 52px">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5852" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" placeholder="e.g. Ella or Cinnamon Lodge" style="border: 0; outline: none; font: inherit; font-size: 15px; flex-grow: 1; background: transparent; color: #17201C">
+      </div>
+      <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px; border: 1px solid #0F6E5A; color: #0F6E5A; font-weight: 600; font-size: 15px; background: #FFFFFF">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        Use my location
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 13px; font-weight: 600; color: #34403A">Type of stay</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="5">
+          <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 13px; font-weight: 600; color: #34403A">Recent</div>
+      <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #E3E7E4; border-radius: 12px; padding: 12px 14px; color: #17201C">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">Villas in Ella</span><span style="font-size: 12px; color: #5A6660">Within 5 km · Villa</span></span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+      <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #E3E7E4; border-radius: 12px; padding: 12px 14px; color: #17201C">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 14px">Mirissa beach</span><span style="font-size: 12px; color: #5A6660">Within 3 km · Cabana</span></span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <div style="padding: 0 20px 16px">
+    <a href="Results.dc.html" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; font-weight: 600; font-size: 16px">Search stays</a>
+  </div>
+
+  <nav style="display: flex; justify-content: space-around; border-top: 1px solid #E3E7E4; background: #FFFFFF; height: 64px; align-items: center">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: #0F6E5A; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search</a>
+    <a href="Ask.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #5A6660; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Ask AI</a>
+    <a href="Saved.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #5A6660; min-width: 64px; padding: 6px 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg>Saved</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F6E5A","options":["#0F6E5A","#1D4ED8","#B45309"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'Villa' }; }
+  renderVals() {
+    const labels = ['Any', 'Hotel', 'Villa', 'Cabana', 'Guest house'];
+    const types = labels.map((label) => {
+      const on = this.state.picked === label;
+      return {
+        label,
+        pick: () => this.setState({ picked: label }),
+        style: 'height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; ' +
+          (on ? 'background: #0F6E5A; color: #FFFFFF; border: 1px solid #0F6E5A' : 'background: #FFFFFF; color: #17201C; border: 1px solid #D5DBD7')
+      };
+    });
+    return { types, accent: this.props.accent ?? '#0F6E5A' };
+  }
+}
+</script>
+</body>
+</html>
